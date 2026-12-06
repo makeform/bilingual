@@ -77,4 +77,10 @@ mod = ({root, ctx, data, parent, t}) ->
     return false
 
   content: (v) -> if v and typeof(v) == \object => v.v else v
+  # one column per language enabled by `config.language` ( zh / en / both ).
+  export: ->
+    v = (@content(@value!) or {})
+    use-lng = (@mod.info.config or {}).language
+    lngs = if use-lng in <[zh en]> => [use-lng] else <[zh en]>
+    lngs.map (l, i) -> {uid: l, path: [t(l)], sort-key: [i], value: v[l] or ''}
 
